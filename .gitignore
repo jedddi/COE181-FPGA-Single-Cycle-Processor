@@ -1,0 +1,7 @@
+# Ignore Quartus/FPGA build databases and temporary files
+db/
+incremental_db/
+*.flock
+*.bak
+output_files/
+simulation/
