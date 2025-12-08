@@ -59,16 +59,17 @@ module reg_file_tb;
             $display("Test 1 Failed: Expected 0xAAAAAAAA, got 0x%H", read_data1);
         else
             $display("Test 1 Passed: Register $1 correctly holds 0x%H", read_data1);
+		
 
         // Test 2: Write to register $2 and read back
         write_reg = 5'd2;
         write_data = 32'h55555555;
         reg_write = 1;
-        #10; // Wait for clock edge
+        #10; 
 
         reg_write = 0; // Disable write
         read_reg1 = 5'd2;
-        #5; // Wait for read
+        #5; 
 
         if (read_data1 !== 32'h55555555)
             $display("Test 2 Failed: Expected 0x55555555, got 0x%H", read_data1);
@@ -79,11 +80,11 @@ module reg_file_tb;
         write_reg = 5'd0;
         write_data = 32'hFFFFFFFF;
         reg_write = 1;
-        #10; // Wait for clock edge
+        #10; 
 
-        reg_write = 0; // Disable write
+        reg_write = 0; 
         read_reg1 = 5'd0;
-        #5; // Wait for read
+        #5; 
 
         if (read_data1 !== 32'h00000000)
             $display("Test 3 Failed: Register $0 changed value to 0x%H", read_data1);
@@ -93,7 +94,7 @@ module reg_file_tb;
         // Test 4: Read from two registers simultaneously
         read_reg1 = 5'd1;
         read_reg2 = 5'd2;
-        #5; // Wait for read
+        #5;
 
         if (read_data1 !== 32'hAAAAAAAA || read_data2 !== 32'h55555555)
             $display("Test 4 Failed: Expected 0x%H and 0x%H, got 0x%H and 0x%H", 32'hAAAAAAAA, 32'h55555555, read_data1, read_data2);
@@ -104,11 +105,11 @@ module reg_file_tb;
         write_reg = 5'd31;
         write_data = 32'h12345678;
         reg_write = 1;
-        #10; // Wait for clock edge
+        #10; 
 
-        reg_write = 0; // Disable write
+        reg_write = 0; 
         read_reg1 = 5'd31;
-        #5; // Wait for read
+        #5; 
 
         if (read_data1 !== 32'h12345678)
             $display("Test 5 Failed: Expected 0x12345678, got 0x%H", read_data1);
@@ -118,7 +119,7 @@ module reg_file_tb;
         // Test 6: Check that other registers remain unchanged
         read_reg1 = 5'd3; // Should be 0
         read_reg2 = 5'd4; // Should be 0
-        #5; // Wait for read
+        #5; 
 
         if (read_data1 !== 32'h00000000 || read_data2 !== 32'h00000000)
             $display("Test 6 Failed: Registers $3 and $4 changed values");
@@ -130,17 +131,17 @@ module reg_file_tb;
         write_reg = 5'd5;
         write_data = 32'hDEADBEEF;
         reg_write = 1;
-        #10; // Wait for clock edge
+        #10; 
 
         // Write to $6
         write_reg = 5'd6;
         write_data = 32'hFEEDFACE;
-        #10; // Wait for clock edge
+        #10; 
 
-        reg_write = 0; // Disable write
+        reg_write = 0; 
         read_reg1 = 5'd5;
         read_reg2 = 5'd6;
-        #5; // Wait for read
+        #5; 
 
         if (read_data1 !== 32'hDEADBEEF || read_data2 !== 32'hFEEDFACE)
             $display("Test 7 Failed: Expected 0xDEADBEEF and 0xFEEDFACE, got 0x%H and 0x%H", read_data1, read_data2);
@@ -163,10 +164,10 @@ module reg_file_tb;
         write_data = 32'hCAFEBABE;
         reg_write = 1;
         read_reg1 = 5'd7;
-        #10; // Wait for clock edge
+        #10; 
 
         reg_write = 0;
-        #5; // Wait for read
+        #5; 
 
         if (read_data1 !== 32'hCAFEBABE)
             $display("Test 9 Failed: Expected 0xCAFEBABE, got 0x%H", read_data1);

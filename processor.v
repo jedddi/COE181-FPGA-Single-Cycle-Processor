@@ -56,7 +56,7 @@ module processor(
 
     // Data Memory signals
     wire [31:0] mem_read_data;
-    wire [1:0] size_in = 2'b11; // Hardwired as per instructions
+    wire [1:0] size_in = 2'b11;
 
     // Sign Extender output
     wire [31:0] sign_ext_immediate;

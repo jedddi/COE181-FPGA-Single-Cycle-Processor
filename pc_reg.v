@@ -9,7 +9,7 @@ module pc_reg (
 
 always @(posedge clk or posedge rst) begin
    if (rst) begin
-       pc <= 32'h00000000; // Reset value - start at address 0
+       pc <= 32'h003FFFFC; // Reset value - first instruction at 0x00400000 after PC+4
    end else begin
        pc <= pc_next;
 	end
